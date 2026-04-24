@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Portfolio</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --card: rgba(255, 255, 255, 0.05);
+        --text: #fff;
+        --muted: #9ca3af;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.08);
+      }
+      body.light {
+        --bg: #f7f7f8;
+        --card: rgba(0, 0, 0, 0.03);
+        --text: #111827;
+        --muted: #6b7280;
+        --accent: #6d28d9;
+        --glass: rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        background: radial-gradient(circle at top right, #1a1f3a, var(--bg));
+        color: var(--text);
+        font-family: Segoe UI;
+      }
+      body.light {
+        background: var(--bg);
+      }
+
+      .navbar {
+        backdrop-filter: blur(10px);
+        background: var(--glass);
+      }
+      .nav-link,
+      .navbar-brand {
+        color: var(--text) !important;
+      }
+      .nav-link:hover {
+        color: var(--accent) !important;
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+      body.light .navbar-toggler-icon {
+        filter: invert(0);
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, #7c3aed, #5b21b6);
+        border: none;
+        color: #fff;
+        border-radius: 30px;
+      }
+
+      .glass-card {
+        background: var(--card);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+
+      /* HERO RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero .img-col {
+          order: 1;
+        }
+        .hero .text-col {
+          order: 2;
+          text-align: center;
+        }
+      }
+
+      /* OFFCANVAS FIX */
+      .offcanvas {
+        width: 300px !important;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      /* MARQUEE */
+      .marquee {
+        overflow: hidden;
+      }
+      .marquee-track {
+        display: flex;
+        gap: 50px;
+        animation: scroll 20s linear infinite;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee img {
+        height: 40px;
+      }
+
+      .social i {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        cursor: pointer;
+      }
+      .text-muted {
+        color: var(--muted) !important;
+      }
+      .project-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .img-wrapper {
+        position: relative;
+      }
+
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+
+      .project-overlay a {
+        text-decoration: none;
+      }
+
+      .project-overlay i {
+        color: white;
+        font-size: 22px;
+        transition: 0.3s;
+      }
+
+      .project-overlay i:hover {
+        transform: scale(1.2);
+        color: #7c3aed;
+      }
+      .contact-flex {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .contact-item i {
+        font-size: 20px;
+        color: var(--accent);
+      }
+
+      .contact-item p {
+        margin: 0;
+      }
+      .social a {
+        text-decoration: none;
+      }
+
+      .social i {
+        font-size: 22px;
+        margin-right: 15px;
+        color: var(--text);
+        transition: 0.3s;
+      }
+
+      .social i:hover {
+        color: var(--accent);
+        transform: scale(1.2);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top" style="height: 75px">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#"
+          >K
+          <span style="color: #7c3aed">.D</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse d-none d-lg-flex">
+          <ul class="navbar-nav ms-auto me-3">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <button class="btn btn-accent me-3">Download CV</button>
+          <i id="themeIcon" class="bi bi-moon" onclick="toggleTheme()"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- OFFCANVAS -->
+    <div class="offcanvas offcanvas-end" id="menu">
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li><a class="nav-link" href="#">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button class="btn btn-accent mt-3 w-100">Download CV</button>
+        <div class="mt-3 text-center">
+          <i
+            id="themeIconMobile"
+            class="bi bi-moon"
+            onclick="toggleTheme()"
+          ></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="row align-items-center" style="margin-top: 20px">
+        <div class="col-md-6 text-center img-col" data-aos="zoom-in">
+          <img
+            src="karunya.jpeg"
+            class="img-fluid"
+            style="height: 300px; border-radius: 35%"
+          />
+        </div>
+
+        <div class="col-md-6 text-col" data-aos="fade-right">
+          <h1>Hello, I'm <span style="color: var(--accent)">Kaarunya</span></h1>
+          <h4 class="text-muted"><span id="typing"></span></h4>
+          <p>
+            I create a beautiful,responsive,user friendly web applications that
+            bring ideas to life
+          </p>
+
+          <div class="social my-3">
+            <a href="https://github.com/kaarunyamernstack" target="_blank">
+              <i class="bi bi-github"></i>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/kaarunyadhanabalan1711"
+              target="_blank"
+            >
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+            <a href="https://www.instagram.com/kaarunya.___" target="_blank">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+
+          <button
+            class="btn btn-accent me-2"
+            onclick="
+              window.location.href = 'https://github.com/kaarunyamernstack'
+            "
+          >
+            Projects
+          </button>
+          <button class="btn btn-outline-light">Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h2 class="d-flex justify-content-center">About Me</h2>
+          <p class="text-muted" style="padding: 20px">
+            Passionate and self-driven IT student with strong skills in Java,
+            JavaScript, and problem-solving. Experienced in building real-world
+            projects using modern web technologies, with a focus on clean code
+            and performance. Demonstrates strong logical thinking and the
+            ability to learn independently.
+          </p>
+          <div class="d-flex justify-content-center">
+            <button class="btn btn-accent d-flex justify-content-center">
+              Know More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-6 text-center" style="padding: 15px">
+          <div class="row">
+            <div class="col-4">
+              <i class="bi bi-code-slash"></i>
+              <p>10+ Skills</p>
+            </div>
+            <div class="col-4">
+              <i class="bi bi-kanban"></i>
+              <p>5+ Projects</p>
+            </div>
+            <div class="col-4">
+              <i class="bi bi-trophy"></i>
+              <p>University Rank Holder</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <h2 class="text-center">Skills</h2>
+
+      <marquee behavior="scroll" direction="left" scrollamount="6">
+        <div class="d-flex gap-4">
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">HTML</p>
+          </div>
+
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">CSS</p>
+          </div>
+
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">JavaScript</p>
+          </div>
+
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">React</p>
+          </div>
+
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">Python</p>
+          </div>
+
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">MySQL</p>
+          </div>
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">Java</p>
+          </div>
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">Spring Boot</p>
+          </div>
+          <div class="glass-card text-center p-3" style="width: 120px">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+              height="50"
+            />
+            <p class="mt-2 mb-0">Git</p>
+          </div>
+        </div>
+      </marquee>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="d-flex justify-content-center">Projects</h2>
+
+      <div class="row g-4">
+        <!-- PROJECT 1 -->
+        <div class="col-md-4">
+          <div class="glass-card project-card">
+            <div class="img-wrapper">
+              <img
+                src="https://www.nakamoto.games/_next/image?url=https:%2F%2Fnakamoto-prod-s3.s3.eu-central-1.amazonaws.com%2Fgames%2F63932e5066fbf0a29a5f15ca%2F1980x1080.webp&w=2048&q=95"
+                class="img-fluid"
+              />
+
+              <div class="project-overlay">
+                <a
+                  href="https://effervescent-praline-ae8e28.netlify.app/"
+                  target="_blank"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a
+                  href="https://github.com/kaarunyamernstack/memorytask"
+                  target="_blank"
+                >
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <h5 class="mt-3">Memory Card Matching Game</h5>
+            <p class="text-muted">
+              Interactive memory game built with JavaScript featuring smooth UI
+              and engaging animations.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="col-md-4">
+          <div class="glass-card project-card">
+            <div class="img-wrapper">
+              <img
+                src="https://tse4.mm.bing.net/th/id/OIP.OusMGAwJSLCkI7TS4q5gxgHaD_?rs=1&pid=ImgDetMain&o=7&rm=3"
+                class="img-fluid"
+              />
+
+              <div class="project-overlay">
+                <a
+                  href="https://snazzy-fenglisu-b9087f.netlify.app/"
+                  target="_blank"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a href="" target="_blank">
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <h5 class="mt-3">Smart Expense Tracker</h5>
+            <p class="text-muted">
+              Track expenses efficiently with categorized insights and a clean
+              analytics dashboard.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div class="col-md-4">
+          <div class="glass-card project-card">
+            <div class="img-wrapper">
+              <img
+                src="https://eps.leeds.ac.uk/images/womens_safety_image.jpg"
+                class="img-fluid"
+              />
+
+              <div class="project-overlay">
+                <a
+                  href="https://github.com/kaarunyamernstack/project2/tree/master/miniproject-notesapp-master"
+                  target="_blank"
+                >
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <h5 class="mt-3">Women Safety App</h5>
+            <p class="text-muted">
+              Real-time safety application with emergency alerts and live
+              location tracking features.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <div class="glass-card text-center">
+        <h2>Contact</h2>
+
+        <div class="contact-flex mt-4">
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <p>kaarunyadhanabalan17@gmail.com</p>
+          </div>
+
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <p>+91 89043 11247</p>
+          </div>
+
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <p>Chennai, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+      }
+
+      const text = "Full Stack Developer";
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          document.getElementById("typing").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, 60);
+        }
+      }
+      typing();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
